@@ -1,0 +1,679 @@
+/* =========================================================
+   X (Twitter) — Landing, Sign in, Sign up
+   Faqat HTML + CSS (JavaScript yo'q)
+   ========================================================= */
+
+:root {
+  --bg: #000000;
+  --text: #e7e9ea;
+  --text-secondary: #71767b;
+  --border: #2f3336;
+  --input-border: #333639;
+  --blue: #1d9bf0;
+  --blue-hover: #1a8cd8;
+  --white-btn: #eff3f4;
+  --white-btn-hover: #d7dbdc;
+  --overlay: rgba(91, 112, 131, 0.4);
+  --font: "TwitterChirp", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Helvetica, Arial, sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 20px;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--blue);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+svg {
+  display: block;
+}
+
+.sprite {
+  display: none;
+}
+
+/* ---------------------------------------------------------
+   LANDING
+   --------------------------------------------------------- */
+
+.landing {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.landing-main {
+  flex: 1;
+  display: flex;
+  align-items: stretch;
+}
+
+.landing-logo {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+}
+
+.landing-logo svg {
+  width: 100%;
+  max-width: 380px;
+  height: auto;
+  max-height: 380px;
+  fill: var(--text);
+}
+
+.landing-content {
+  flex: 1 1 0;
+  min-width: 45vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 16px;
+}
+
+.landing-content h1 {
+  font-size: 64px;
+  line-height: 84px;
+  font-weight: 800;
+  letter-spacing: -1.2px;
+  margin: 48px 0;
+}
+
+.landing-content h2 {
+  font-size: 31px;
+  line-height: 36px;
+  font-weight: 800;
+  margin-bottom: 32px;
+}
+
+.auth-buttons {
+  width: 300px;
+}
+
+.signin-block {
+  width: 300px;
+  margin-top: 40px;
+}
+
+.signin-block h3 {
+  font-size: 17px;
+  line-height: 20px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+/* ---------------------------------------------------------
+   BUTTONS
+   --------------------------------------------------------- */
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 9999px;
+  border: 1px solid transparent;
+  font-family: var(--font);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 20px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  text-decoration: none !important;
+  margin-bottom: 8px;
+}
+
+.btn svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.btn-white {
+  background: #ffffff;
+  color: #0f1419;
+  border-color: #dadce0;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.btn-white:hover {
+  background: #f8faff;
+  border-color: #d2e3fc;
+}
+
+.btn-apple {
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.btn-apple:hover {
+  background: #e6e6e6;
+}
+
+.btn-blue {
+  background: var(--blue);
+  color: #ffffff;
+}
+
+.btn-blue:hover {
+  background: var(--blue-hover);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--blue);
+  border-color: #536471;
+}
+
+.btn-outline:hover {
+  background: rgba(29, 155, 240, 0.1);
+}
+
+.btn-outline-white {
+  background: transparent;
+  color: var(--text);
+  border-color: #536471;
+}
+
+.btn-outline-white:hover {
+  background: rgba(239, 243, 244, 0.1);
+}
+
+.btn-light {
+  background: var(--white-btn);
+  color: #0f1419;
+}
+
+.btn-light:hover {
+  background: var(--white-btn-hover);
+}
+
+.btn-large {
+  min-height: 52px;
+  font-size: 17px;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  margin: 4px 0;
+  color: var(--text);
+  font-size: 15px;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.divider span {
+  padding: 0 4px;
+  margin: 0 4px;
+}
+
+.terms {
+  font-size: 11px;
+  line-height: 12px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+/* ---------------------------------------------------------
+   FOOTER
+   --------------------------------------------------------- */
+
+.landing-footer {
+  padding: 12px 16px;
+}
+
+.landing-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.landing-footer a,
+.landing-footer span {
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 16px;
+  margin: 4px 0;
+  padding-right: 16px;
+}
+
+.landing-footer a:hover {
+  text-decoration: underline;
+}
+
+/* ---------------------------------------------------------
+   MODAL (Sign in / Sign up)
+   --------------------------------------------------------- */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--overlay);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.modal {
+  background: var(--bg);
+  width: 600px;
+  max-width: 80vw;
+  height: 650px;
+  min-height: 400px;
+  max-height: 90vh;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.modal-header {
+  height: 53px;
+  min-height: 53px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.icon-btn {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text);
+  transition: background-color 0.2s;
+}
+
+.icon-btn:hover {
+  background: rgba(239, 243, 244, 0.1);
+  text-decoration: none;
+}
+
+.icon-btn svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+.modal-logo {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.modal-logo svg {
+  height: 32px;
+  width: 32px;
+  fill: var(--text);
+}
+
+.modal-body {
+  flex: 1;
+  overflow-y: auto;
+}
+
+/* Sign in */
+
+.signin-body {
+  width: 364px;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0 32px 48px;
+}
+
+.signin-body h1 {
+  font-size: 31px;
+  line-height: 36px;
+  font-weight: 800;
+  margin: 20px 0;
+}
+
+.signin-body .btn {
+  margin-bottom: 0;
+  margin-top: 12px;
+}
+
+.signin-body .btn:first-of-type {
+  margin-top: 0;
+}
+
+.signin-body .divider {
+  margin: 8px 0;
+}
+
+.signin-body .field {
+  margin: 12px 0;
+}
+
+.signin-body .signup-link {
+  margin-top: 40px;
+  color: var(--text-secondary);
+  font-size: 15px;
+}
+
+/* Sign up */
+
+.signup-form {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.signup-body {
+  padding: 0 80px;
+}
+
+.signup-body h1 {
+  font-size: 31px;
+  line-height: 36px;
+  font-weight: 800;
+  margin: 20px 0;
+}
+
+.signup-body .field {
+  margin: 12px 0 24px;
+}
+
+.signup-body .field-group .field {
+  margin-bottom: 12px;
+}
+
+.swap-link {
+  display: block;
+  text-align: right;
+  font-size: 15px;
+  margin-bottom: 24px;
+}
+
+.dob h3 {
+  font-size: 15px;
+  font-weight: 700;
+  margin-top: 20px;
+}
+
+.dob p {
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 16px;
+  margin: 8px 0 4px;
+}
+
+.dob-selects {
+  display: flex;
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.signup-footer {
+  padding: 24px 80px;
+}
+
+.signup-footer .btn {
+  margin: 0;
+}
+
+/* Name ham, DOB ham to'ldirilmaguncha "Next" xira bo'ladi — CSS :invalid orqali */
+.signup-form:invalid .signup-footer .btn {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* Phone <-> Email almashinuvi (:target orqali, JS yo'q) */
+.email-field {
+  display: none;
+}
+
+#email:target .phone-field {
+  display: none;
+}
+
+#email:target .email-field {
+  display: block;
+}
+
+/* ---------------------------------------------------------
+   FLOATING LABEL INPUT
+   --------------------------------------------------------- */
+
+.field {
+  position: relative;
+  display: block;
+  height: 56px;
+  border: 1px solid var(--input-border);
+  border-radius: 4px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.field input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  padding: 26px 8px 8px;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 24px;
+}
+
+.field .label {
+  position: absolute;
+  left: 8px;
+  top: 16px;
+  color: var(--text-secondary);
+  font-size: 17px;
+  line-height: 24px;
+  pointer-events: none;
+  transition: all 0.15s ease;
+}
+
+.field .counter {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 16px;
+  display: none;
+}
+
+.field:focus-within {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 1px var(--blue);
+}
+
+.field:focus-within .label,
+.field input:not(:placeholder-shown) ~ .label {
+  top: 8px;
+  font-size: 13px;
+  line-height: 16px;
+}
+
+.field:focus-within .label {
+  color: var(--blue);
+}
+
+.field:focus-within .counter {
+  display: block;
+}
+
+/* ---------------------------------------------------------
+   SELECT (Date of birth)
+   --------------------------------------------------------- */
+
+.select {
+  position: relative;
+  height: 56px;
+  border: 1px solid var(--input-border);
+  border-radius: 4px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.select.month {
+  flex: 2;
+}
+
+.select.day {
+  flex: 1;
+}
+
+.select.year {
+  flex: 1.2;
+}
+
+.select .label {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 16px;
+  pointer-events: none;
+}
+
+.select select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  padding: 24px 32px 6px 8px;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.select select option {
+  background: #000;
+  color: var(--text);
+}
+
+.select svg {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 22px;
+  height: 22px;
+  fill: var(--text-secondary);
+  pointer-events: none;
+}
+
+.select:focus-within {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 1px var(--blue);
+}
+
+.select:focus-within .label,
+.select:focus-within svg {
+  color: var(--blue);
+  fill: var(--blue);
+}
+
+/* ---------------------------------------------------------
+   RESPONSIVE
+   --------------------------------------------------------- */
+
+@media (max-width: 1000px) {
+  .landing-main {
+    flex-direction: column;
+    max-width: 600px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .landing-logo {
+    flex: none;
+    justify-content: flex-start;
+    padding: 20px 16px 0;
+  }
+
+  .landing-logo svg {
+    width: 45px;
+    height: 45px;
+  }
+
+  .landing-content {
+    min-width: 0;
+    justify-content: flex-start;
+  }
+
+  .landing-content h1 {
+    font-size: 40px;
+    line-height: 52px;
+    margin: 40px 0 48px;
+  }
+
+  .landing-content h2 {
+    font-size: 23px;
+    line-height: 28px;
+  }
+}
+
+@media (max-width: 702px) {
+  .modal-overlay {
+    background: var(--bg);
+  }
+
+  .modal {
+    width: 100%;
+    max-width: 100%;
+    height: 100%;
+    max-height: 100%;
+    border-radius: 0;
+  }
+
+  .signup-body,
+  .signup-footer {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+}
